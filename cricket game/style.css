@@ -1,0 +1,55 @@
+body{
+    text-align:center;
+
+    background-color: rgb(3, 49, 76);
+}
+h1{
+color: aliceblue;
+border: 5px solid white;
+width: fit-content;
+padding-left: 50px;
+padding-right: 50px;
+padding-bottom: 50px;
+padding-top: 50px;
+border-radius: 15px;
+}
+.choice-btn{
+    height: 100px;
+    width: 100px;
+    border: solid 10px rgb(228, 207, 207);
+    margin: 10px;
+    background-color: rgb(99, 223, 99);
+    border-radius: 50px;
+    cursor: pointer;
+}
+.choice-btn:hover{
+    transform: scale(1.08);
+}
+.choice-btn:active{
+    background-color: greenyellow;
+    border:rgb(99, 223, 99); ;
+}
+.choice-image{
+    height: 75px; 
+}
+h3{
+    color: aliceblue;
+    font-size: x-large;
+}
+.reset{
+    background-color: rgb(99, 223, 99);
+    border: solid 10px rgb(228, 207, 207);
+    padding-left: 25px;
+    padding-right: 25px;
+    padding-bottom: 10px;
+    padding-top: 10px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+.reset:hover{
+    transform: scale(1.08);
+}
+.reset:active{
+    background-color: greenyellow;
+    border:rgb(99, 223, 99); ;
+}

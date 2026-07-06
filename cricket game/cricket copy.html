@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>crcicket game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <center>
+  
+    <h1>BAT BALL AND STUMP GAME
+      <br>
+      <h3 id="score"></h3>
+    </h1> 
+   <br><br><br><br>
+    <button class="choice-btn" onclick="{
+    computerchoice=generateComputerChoice();
+    let resultmsg=GetResult('Bat',computerchoice);
+    showResult('bat',computerchoice,resultmsg)
+  }"><img src="images/bat.png" alt="bat image" class="choice-image"></button>
+
+
+    <button class="choice-btn" onclick="{
+    computerchoice=generateComputerChoice();
+    let resultmsg=GetResult('Ball',computerchoice);
+    showResult('Ball',computerchoice,resultmsg)
+    }"><img src="images/ball.png" alt="ball image" class="choice-image"></button>
+
+    <button class="choice-btn" onclick="{
+   computerchoice=generateComputerChoice();
+   let resultmsg=GetResult('stump',computerchoice)
+    showResult('stump',computerchoice,resultmsg)
+    }"><img src="images/stump.png" alt="stump image" class="choice-image"></button>
+    
+    
+
+    <h3 id="user-move"></h3>
+    <h3 id="computer-move"></h3>
+    <h3 id="result"></h3>
+    
+     
+    <button class="reset" onclick="localStorage.clear()
+    resetscore();">reset</button>
+    
+    </center>
+
+<script>
+  let scorestr=localStorage.getItem('Score');
+  let score;
+  resetscore(scorestr);
+
+
+  function resetscore(scorestr){
+     score= scorestr ?JSON.parse(scorestr):{
+        win:0,
+        loss:0,
+        tie:0,
+      };
+      /*it is same as
+      let scorestr=localstorage.getitem('Score');
+      let score;
+      if(scorestr!==undefined){
+      score=json.parse(scorestr)
+      }else{
+      score={
+    win:0,
+    loss:0,
+    tie:0}
+      }*/
+     
+      score.displayscore = function(){
+          return `SCORE : 🏆:${score.win}    🔴:${score.loss}    🏏:${score.tie}`
+        };
+       showResult();
+  }
+
+  
+         function generateComputerChoice() {
+           let randomnumber=Math.random()*3;
+ 
+            if(randomnumber>0 && randomnumber<=1){
+                   return 'Bat';
+            }else if(randomnumber>1 && randomnumber<=2){
+                  return 'Ball';
+           }else{
+               return 'stump';
+     }
+     }
+
+     function GetResult(userMove,Computermove){
+        if (userMove==='bat'){
+           if( Computermove   === 'Ball'){
+             score.win++;
+             return 'user won';
+           }else if(Computermove=== 'Bat'){
+             score.tie++;
+             return 'its a tie';
+           }else if(Computermove === 'stump'){
+               score.loss++;
+               return 'computer won';
+            }
+          }else if (userMove==='ball'){
+            if(   Computermove  === 'Ball'){
+              score.tie++;
+              return 'its a tie';
+            }else if(Computermove === 'Bat'){
+               score.loss++;
+               return 'computer won';
+            }else if(Computermove === 'stump'){
+               score.win++;
+               return 'user won';
+           }
+          }else{
+              if(Computermove === 'Ball'){
+                score.loss++;
+                return 'computer won';
+             }else if(Computermove === 'Bat'){
+                 score.win++;
+                 return 'user won';
+             }else if(Computermove === 'stump'){
+                score.tie++;
+                return 'its a tie';
+             } 
+          }
+     }
+     function showResult(userMove,ComputerMove,result){
+      localStorage.setItem('Score',JSON.stringify(score));
+      document.querySelector('#user-move').innerText= 
+      userMove !== undefined ? `you have choosen ${userMove}`: '';
+      document.querySelector('#computer-move').innerText=
+      ComputerMove!== undefined ?`computers choice is ${ComputerMove}`:'';
+      document.querySelector('#result').innerText=result!== undefined ? result :'';
+      document.querySelector('#score').innerText= score.displayscore();
+        
+     }
+
+</script>
+</body>
+</html>

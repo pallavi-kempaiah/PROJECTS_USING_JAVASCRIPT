@@ -1,0 +1,80 @@
+body{
+    font-family: Arial;
+    align-items: center;
+    background-color: rgb(29, 28, 28);
+}
+#main-heading{
+    text-align: center;
+    color: white;
+}
+.grid-container{
+     display: grid;
+     grid-template-columns: 200px 150px 100px;
+     column-gap: 10px;
+     row-gap: 10px;
+     margin-top: 50px;
+
+}
+#to-do-input{
+    height: 40px;
+    border-radius: 10px;
+    background-color: rgb(74, 72, 72);
+     color: rgb(172, 162, 162);
+   border: 5px solid white;
+}
+#to-do-date{
+    height: 40px;
+    border-radius: 10px;
+   background-color: rgb(74, 72, 72);
+   color: rgb(172, 162, 162);
+   border: 5px solid white;
+   cursor: pointer;
+   color-scheme: dark;
+
+}
+.add-button{
+    background-color: rgb(5, 5, 106);
+    border-radius: 10px;
+     color: white;
+     border: 5px solid white;
+     cursor: pointer;
+}
+.add-button:active{
+    background-color: rgb(0, 0, 139);
+}
+.add-button:hover{
+    transform: scale(1.07);
+}
+.delete-button{
+    background-color: rgb(5, 5, 106);
+    border-radius: 10px;
+    height: 50px;
+    width: 100px;
+    margin-bottom: 20px;
+    padding: 15px;
+    color: white;
+    border: 5px solid white;
+    cursor: pointer;
+}
+.delete-button:hover{
+   transform: scale(1.07);
+}
+.delete-button:active{
+    background-color: rgb(0, 0, 139);
+}
+
+#item{
+    margin-top: 20px;
+    font: bolder;
+    font-style: italic;
+    text-transform: uppercase;
+    color: brown;
+    
+}
+#date{
+    margin-top: 20px;
+    font: bolder;
+    font-style: italic;
+    text-transform: uppercase;
+    color: brown;
+}
